@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Using jQuery Selectors and Events</title>
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body{font-family:Segoe UI, Roboto, Arial, sans-serif;line-height:1.5;padding:20px}
+    .hidden{display:none !important}
+    .highlight{background:yellow;color:#000}
+    .rounded{border-radius:8px}
+    img{width:200px;max-width:90%;transition:transform .18s ease}
+    img.highlight{transform:scale(1.05)}
+    button,input{margin:8px 0;padding:8px 10px}
+    #keyOutput{margin-left:10px;font-weight:600}
+  </style>
+</head>
+<body>
+
+  <h1>Using jQuery Selectors and Events</h1>
+
+  <section>
+    <button id="clickBtn">Click me to toggle the paragraph</button>
+    <p id="togglePara">This paragraph will be shown or hidden when you click the button above.</p>
+  </section>
+
+  <section>
+    <p class="dbl">Double-click me to change my text and style.</p>
+  </section>
+
+  <section>
+    <img id="hoverImg" src="https://via.placeholder.com/200" alt="Placeholder image" data-role="special" class="rounded">
+    <div>Hover the image to highlight it.</div>
+  </section>
+
+  <section>
+    <label for="nameInput">Type here (keypress):</label>
+    <input id="nameInput" type="text" placeholder="Type any key" />
+    <span id="keyOutput">No keys pressed yet.</span>
+  </section>
+
+  <hr>
+
+  <h2>jQuery selectors used</h2>
+  <dl>
+    <dt><code>#clickBtn</code> (ID selector)</dt>
+    <dd>Selects the element with the id "clickBtn". ID selectors start with a hash (#) and return a single element with that id.</dd>
+
+    <dt><code>.dbl</code> (Class selector)</dt>
+    <dd>Selects elements that have the class "dbl". Class selectors start with a dot (.) and can match multiple elements.</dd>
+
+    <dt><code>img[data-role="special"]</code> (Attribute selector)</dt>
+    <dd>Selects <code>&lt;img&gt;</code> elements whose <code>data-role</code> attribute equals "special". Attribute selectors match elements by attribute name and value.</dd>
+
+    <dt><code>#nameInput</code> (ID selector)</dt>
+    <dd>Selects the input element by id to listen for keypress events; used to display the last key pressed.</dd>
+  </dl>
+
+  <script>
+    // Wait until DOM is ready
+    $(function(){
+      // Click: toggle visibility of a paragraph
+      $('#clickBtn').on('click', function(){
+        $('#togglePara').toggleClass('hidden');
+      });
+
+      // Double-click: change text and apply inline styles
+      $('.dbl').on('dblclick', function(){
+        $(this)
+          .text('You double-clicked me!')
+          .css({color:'#fff', background:'#007acc', padding:'6px', 'border-radius':'4px'});
+      });
+
+      // Hover: add/remove highlight class to the image
+      $('img[data-role="special"]').hover(
+        function(){ $(this).addClass('highlight'); },
+        function(){ $(this).removeClass('highlight'); }
+      );
+
+      // Keypress: show the last key pressed in the span
+      $('#nameInput').on('keypress', function(e){
+        var ch = String.fromCharCode(e.which || e.keyCode);
+        $('#keyOutput').text('Last key pressed: ' + ch);
+      });
+    });
+  </script>
+
+</body>
+</html>
